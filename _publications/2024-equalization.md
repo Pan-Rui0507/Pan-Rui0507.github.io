@@ -1,5 +1,6 @@
 ---
 title: "Equalization-Assisted Domain Adaptation for Radio Frequency Fingerprint Identification"
+authors: "Rui Pan, Hui Chen, Hongyang Chen, Wen-Qin Wang"
 collection: publications
 category: manuscripts
 permalink: /publication/2024-equalization

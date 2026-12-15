@@ -39,7 +39,7 @@ docker compose up
 
 - Site-wide settings (name, bio, social links): `_config.yml`
 - Homepage (about me, research interests, education): `_pages/about.md`
-- Publications: `_publications/`
+- Publications: `_publications/` — each entry has `title`, `authors`, `venue`, `excerpt`, `paperurl` (where the title links to), `bibtexurl`, and optional `codeurl`, `slidesurl`. Add `thumbnail: /images/publication_thumbnails/<file>.png` to show a figure on the left of the entry.
 - Files such as PDFs: `files/` (served at `/files/<name>`)
 
 ## License

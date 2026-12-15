@@ -1,5 +1,6 @@
 ---
 title: "Data-Efficient RF Fingerprinting via Pre-Training on Ambient Over-the-Air Signals"
+authors: "Rui Pan, Guanxiong Shen, Linning Peng, Guolin Yin, Xinyu Qi, Liquan Chen"
 collection: publications
 category: preprints
 permalink: /publication/2026-data-efficient-rff

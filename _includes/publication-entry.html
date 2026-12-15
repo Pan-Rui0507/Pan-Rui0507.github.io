@@ -1,0 +1,76 @@
+{% comment %}
+  Publication list item.
+
+  Front matter fields:
+    title, authors, venue, date, excerpt        - shown as text
+    paperurl                                    - "Paper"/"arXiv" button; title links here
+    bibtexurl, codeurl, slidesurl               - optional extra buttons
+    thumbnail                                   - optional image path from site root,
+                                                 e.g. /images/publication_thumbnails/paper.png
+{% endcomment %}
+
+{% if post.thumbnail %}
+  {% assign thumb = post.thumbnail %}
+{% elsif post.header.teaser %}
+  {% assign thumb = post.header.teaser %}
+{% endif %}
+
+{% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+{% assign paper_url = post.paperurl | default: post.link %}
+{% assign year = post.date | default: "1900-01-01" | date: "%Y" %}
+
+<article class="pub-entry{% if thumb %} pub-entry--with-thumb{% endif %}" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  {% if thumb %}
+    <a class="pub-entry__thumb" href="{% if paper_url %}{{ paper_url }}{% else %}{{ base_path }}{{ post.url }}{% endif %}" target="_blank" rel="noopener">
+      <img src="{{ thumb | prepend: base_path }}" alt="Figure from the paper {{ title | strip_html }}" loading="lazy">
+    </a>
+  {% endif %}
+
+  <div class="pub-entry__body">
+    <h3 class="pub-entry__title" itemprop="name">
+      {% if paper_url %}
+        <a href="{{ paper_url }}" target="_blank" rel="noopener">{{ title }}</a>
+        <a class="pub-entry__permalink" href="{{ base_path }}{{ post.url }}" rel="permalink" title="Abstract and citation"><i class="fas fa-link" aria-hidden="true"></i><span class="sr-only">Abstract and citation</span></a>
+      {% else %}
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+      {% endif %}
+    </h3>
+
+    {% if post.authors %}
+      <p class="pub-entry__authors" itemprop="author">{{ post.authors | replace: "Rui Pan", "<strong>Rui Pan</strong>" }}</p>
+    {% endif %}
+
+    <p class="pub-entry__meta">
+      {% if post.venue %}<span class="pub-entry__venue" itemprop="isPartOf">{{ post.venue }}</span>{% endif %}
+      {% if post.venue and year %}<span class="pub-entry__sep">&middot;</span>{% endif %}
+      <span class="pub-entry__year">{{ year }}</span>
+    </p>
+
+    {% if post.excerpt %}
+      <p class="pub-entry__excerpt" itemprop="abstract">{{ post.excerpt }}</p>
+    {% endif %}
+
+    {% if paper_url or post.codeurl or post.slidesurl or post.bibtexurl %}
+      <div class="pub-entry__links">
+        {% if paper_url %}
+          <a class="pub-btn" href="{{ paper_url }}" target="_blank" rel="noopener">
+            {%- if paper_url contains "arxiv.org" -%}
+              <i class="fas fa-file-alt" aria-hidden="true"></i> arXiv
+            {%- else -%}
+              <i class="fas fa-file-pdf" aria-hidden="true"></i> Paper
+            {%- endif -%}
+          </a>
+        {% endif %}
+        {% if post.codeurl %}
+          <a class="pub-btn" href="{{ post.codeurl }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+        {% endif %}
+        {% if post.slidesurl %}
+          <a class="pub-btn" href="{{ post.slidesurl }}"><i class="fas fa-images" aria-hidden="true"></i> Slides</a>
+        {% endif %}
+        {% if post.bibtexurl %}
+          <a class="pub-btn" href="{{ post.bibtexurl }}"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

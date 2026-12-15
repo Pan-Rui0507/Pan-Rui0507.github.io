@@ -1,5 +1,6 @@
 ---
 title: "Residual Channel Boosts Contrastive Learning for Radio Frequency Fingerprint Identification"
+authors: "Rui Pan, Hui Chen, Guanxiong Shen, Hongyang Chen"
 collection: publications
 category: manuscripts
 permalink: /publication/2024-residual-channel
