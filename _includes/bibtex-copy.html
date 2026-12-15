@@ -1,0 +1,52 @@
+<script>
+  (function () {
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      });
+    }
+
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[data-copy]');
+      if (!link) return;
+      event.preventDefault();
+      if (link.dataset.copyBusy) return;
+      link.dataset.copyBusy = '1';
+
+      var original = link.innerHTML;
+      fetch(link.href)
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.text();
+        })
+        .then(copyText)
+        .then(function () {
+          link.classList.add('is-copied');
+          link.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+          setTimeout(function () {
+            link.innerHTML = original;
+            link.classList.remove('is-copied');
+            delete link.dataset.copyBusy;
+          }, 1500);
+        })
+        .catch(function () {
+          delete link.dataset.copyBusy;
+          window.location.href = link.href;
+        });
+    });
+  })();
+</script>
