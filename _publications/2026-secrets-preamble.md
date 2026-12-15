@@ -1,6 +1,7 @@
 ---
 title: "Secrets in Preamble: Practical and Robust PHY Information Hiding for Wi-Fi"
 authors: "Rui Pan, Guanxiong Shen, Linning Peng, Xinyu Qi, Junqing Zhang"
+thumbnail: /images/publication_thumbnails/secrets-preamble-2026.png
 collection: publications
 category: preprints
 permalink: /publication/2026-secrets-preamble
