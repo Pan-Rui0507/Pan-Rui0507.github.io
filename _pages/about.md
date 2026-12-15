@@ -13,7 +13,6 @@ Research Interests
 - Radio Frequency Fingerprint Identification (RFFI)
 - Physical Layer Security
 - Deep Learning for Wireless Communications
-- Domain Adaptation and Transfer Learning
 
 Education
 ------

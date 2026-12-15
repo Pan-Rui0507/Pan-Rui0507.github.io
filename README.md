@@ -9,7 +9,6 @@ I am a Ph.D. student at Southeast University, Nanjing, China. My research focuse
 - Radio Frequency Fingerprint Identification (RFFI)
 - Physical Layer Security
 - Deep Learning for Wireless Communications
-- Domain Adaptation and Transfer Learning
 
 ## Contact
 
