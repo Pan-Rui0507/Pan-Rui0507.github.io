@@ -40,8 +40,9 @@
 }
 
 /* Fixed-size figure box: every entry's text starts at the same x position.
-   The image is scaled to fit inside (object-fit: contain), so wide figures fill
-   the width and squarer figures are centred with a little padding around them. */
+   The box itself is invisible; the image is scaled to fit inside it
+   (object-fit: contain), so wide figures fill the width and squarer figures
+   are centred with a little whitespace around them. */
 .pub-entry__thumb {
   display: flex;
   flex: 0 0 280px;
@@ -49,16 +50,13 @@
   justify-content: center;
   width: 280px;
   height: 200px;
-  overflow: hidden;
-  background: var(--global-thead-color);
-  border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
+  cursor: zoom-in;
 
   &:hover {
     text-decoration: none !important;
 
     img {
-      box-shadow: 0 0 10px rgba(#000, 0.25);
+      opacity: 0.8;
     }
   }
 
