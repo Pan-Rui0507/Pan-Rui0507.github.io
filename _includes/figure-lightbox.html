@@ -1,0 +1,28 @@
+<script>
+  (function () {
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[data-lightbox]');
+      if (!link) return;
+      event.preventDefault();
+
+      var overlay = document.createElement('div');
+      overlay.className = 'pub-lightbox';
+      overlay.innerHTML = '<img src="' + link.getAttribute('href') + '" alt="">';
+      overlay.addEventListener('click', close);
+      document.body.appendChild(overlay);
+      document.body.style.overflow = 'hidden';
+
+      function close() {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', onKey);
+      }
+
+      function onKey(e) {
+        if (e.key === 'Escape') close();
+      }
+
+      document.addEventListener('keydown', onKey);
+    });
+  })();
+</script>

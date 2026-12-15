@@ -21,8 +21,8 @@
 
 <article class="pub-entry{% if thumb %} pub-entry--with-thumb{% endif %}" itemscope itemtype="http://schema.org/ScholarlyArticle">
   {% if thumb %}
-    <a class="pub-entry__thumb" href="{% if paper_url %}{{ paper_url }}{% else %}{{ base_path }}{{ post.url }}{% endif %}" target="_blank" rel="noopener">
-      <img src="{{ thumb | prepend: base_path }}" alt="Figure from the paper {{ title | strip_html }}" loading="lazy">
+    <a class="pub-entry__thumb" href="{{ thumb | prepend: base_path }}" data-lightbox target="_blank" rel="noopener" title="Click to enlarge">
+      <img src="{{ thumb | prepend: base_path }}" alt="System overview of the paper {{ title | strip_html }}" loading="lazy">
     </a>
   {% endif %}
 
