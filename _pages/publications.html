@@ -11,20 +11,10 @@ author_profile: true
 
 {% include base_path %}
 
-{% if site.publication_category %}
-  {% for category in site.publication_category %}
-    <section class="pub-section">
-      <h2 class="pub-section__title">{{ category[1].title }}</h2>
-      {% for post in site.publications reversed %}
-        {% if post.category != category[0] %}
-          {% continue %}
-        {% endif %}
-        {% include publication-entry.html %}
-      {% endfor %}
-    </section>
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
+{% assign publications_by_date = site.publications | sort: "date" | reverse %}
+<section class="pub-section" aria-label="Publications in reverse chronological order">
+  {% for post in publications_by_date %}
+    {% assign thumb = nil %}
     {% include publication-entry.html %}
   {% endfor %}
-{% endif %}
+</section>
