@@ -10,4 +10,5 @@ venue: 'IEEE Wireless Communications Letters'
 paperurl: 'https://ieeexplore.ieee.org/document/10937946'
 bibtexurl: '/files/residualchannel2025.bib'
 citation: 'R. Pan, H. Chen, G. Shen and H. Chen, "Residual Channel Boosts Contrastive Learning for Radio Frequency Fingerprint Identification," <i>IEEE Wireless Communications Letters</i>, vol. 14, no. 6, pp. 1728-1732, June 2025, doi: 10.1109/LWC.2025.3553923.'
+thumbnail: '/images/publication_thumbnails/residual-channel-constellations.svg'
 ---
